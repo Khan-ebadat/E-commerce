@@ -1,0 +1,69 @@
+﻿
+> khizr_app@0.1.0 build
+> next build
+
+   Γû▓ Next.js 15.3.5
+   - Environments: .env
+
+   Creating an optimized production build ...
+> [PWA] Compile server
+> [PWA] Compile server
+> [PWA] Compile client (static)
+> [PWA] Auto register service worker with: C:\Users\Mehdi\OneDrive\Documents\GitHub\Khizr-Business-hub-PWA-app\khizr_app\node_modules\next-pwa\register.js
+> [PWA] Service worker: C:\Users\Mehdi\OneDrive\Documents\GitHub\Khizr-Business-hub-PWA-app\khizr_app\public\sw.js
+> [PWA]   url: /sw.js
+> [PWA]   scope: /
+node.exe : Browserslist: browsers 
+data (caniuse-lite) is 9 months old. 
+Please run:
+At C:\Program 
+Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: (Browserslist: b...ld. P  
+  lease run::String) [], RemoteExc   
+ eption
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 
+  npx update-browserslist-db@latest
+  Why you should do it regularly: htt
+ps://github.com/browserslist/update-d
+b#readme
+ Γ£ô Compiled successfully in 4.0s
+   Linting and checking validity of types ...
+Failed to compile.
+
+./src/component/Profile/Coupon.tsx:94
+:25
+Type error: Binding element 'coupon' 
+implicitly has an 'any' type.
+
+[0m [90m 92 |[39m   
+][33m;[39m[0m
+[0m [90m 93 |[39m[0m
+[0m[31m[1m>[22m[39m[90m 94 
+|[39m   [36mconst[39m 
+[33mCouponCard[39m [33m=[39m ({ 
+coupon[33m,[39m isUpcoming 
+[33m=[39m [36mfalse[39m }) 
+[33m=>[39m ([0m
+[0m [90m    |[39m                 
+        [31m[1m^[22m[39m[0m
+[0m [90m 95 |[39m     
+[33m<[39m[33mdiv[39m 
+className[33m=[39m[32m"border 
+border-gray-200 rounded-lg p-4 mb-3 
+bg-white"[39m[33m>[39m[0m
+[0m [90m 96 |[39m       
+[33m<[39m[33mdiv[39m 
+className[33m=[39m[32m"flex 
+justify-between 
+items-start"[39m[33m>[39m[0m
+[0m [90m 97 |[39m         
+[33m<[39m[33mdiv[39m className[3
+3m=[39m[32m"flex-1"[39m[33m>[39m
+[0m
+Next.js build worker exited with 
+code: 1 and signal: null
