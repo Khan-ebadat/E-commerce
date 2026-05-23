@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { createSupabaseBrowserClient } from '@/../../lib/supabase';
+import { createSupabaseBrowserClient } from '@/../lib/supabase';
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 interface AdminPermissions {

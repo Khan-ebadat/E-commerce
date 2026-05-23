@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { createSupabaseBrowserClient } from '@/../../lib/supabase';
+import { createSupabaseBrowserClient } from '@/../lib/supabase';
 import '../admin.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────

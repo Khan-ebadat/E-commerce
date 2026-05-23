@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createSupabaseBrowserClient } from '@/../../lib/supabase';
+import { createSupabaseBrowserClient } from '@/../lib/supabase';
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 interface Order {

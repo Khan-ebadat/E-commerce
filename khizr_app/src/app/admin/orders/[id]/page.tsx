@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { createSupabaseBrowserClient } from '@/../../lib/supabase';
+import { createSupabaseBrowserClient } from '@/../lib/supabase';
 import AdminBreadcrumb from '@/component/Admin/AdminBreadcrumb';
 
 // ─────────────────────────────────────────────────────────────────────────────

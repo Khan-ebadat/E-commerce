@@ -35,65 +35,84 @@ BEGIN
   RETURN COALESCE((v_perms ->> permission)::BOOLEAN, FALSE);
 END;
 $$;
+-- Helper function: check if a user is an admin (bypasses RLS to avoid recursion)
+CREATE OR REPLACE FUNCTION public.is_admin(user_uuid UUID)
+RETURNS BOOLEAN
+SECURITY DEFINER
+SET search_path = public
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM public.user_roles
+    WHERE id = user_uuid AND role = 'admin'
+  );
+END;
+$$;
+
+-- Helper function: check if a user is a super admin (bypasses RLS to avoid recursion)
+CREATE OR REPLACE FUNCTION public.is_super_admin(user_uuid UUID)
+RETURNS BOOLEAN
+SECURITY DEFINER
+SET search_path = public
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  RETURN EXISTS (
+    SELECT 1 FROM public.user_roles
+    WHERE id = user_uuid AND role = 'admin' AND is_super_admin = TRUE
+  );
+END;
+$$;
+
+-- Drop old policies to prevent collision
+DROP POLICY IF EXISTS "Admins can view all profiles" ON public.profiles;
+DROP POLICY IF EXISTS "Admins can view all roles" ON public.user_roles;
+DROP POLICY IF EXISTS "Super admins can update roles" ON public.user_roles;
+DROP POLICY IF EXISTS "Admins can manage all orders" ON public.orders;
+DROP POLICY IF EXISTS "Admins can view all order items" ON public.order_items;
+DROP POLICY IF EXISTS "Admins can manage all notifications" ON public.notifications;
 
 -- Allow admins to view all profiles (needed for user management)
-CREATE POLICY IF NOT EXISTS "Admins can view all profiles"
+CREATE POLICY "Admins can view all profiles"
   ON public.profiles FOR SELECT
   USING (
-    EXISTS (
-      SELECT 1 FROM public.user_roles
-      WHERE id = auth.uid() AND role = 'admin'
-    )
+    public.is_admin(auth.uid())
   );
 
 -- Allow admins to view all user_roles (needed for role management)
-CREATE POLICY IF NOT EXISTS "Admins can view all roles"
+CREATE POLICY "Admins can view all roles"
   ON public.user_roles FOR SELECT
   USING (
-    EXISTS (
-      SELECT 1 FROM public.user_roles
-      WHERE id = auth.uid() AND role = 'admin'
-    )
+    public.is_admin(auth.uid())
   );
 
 -- Allow super_admins to update roles
-CREATE POLICY IF NOT EXISTS "Super admins can update roles"
+CREATE POLICY "Super admins can update roles"
   ON public.user_roles FOR UPDATE
   USING (
-    EXISTS (
-      SELECT 1 FROM public.user_roles
-      WHERE id = auth.uid() AND role = 'admin' AND is_super_admin = TRUE
-    )
+    public.is_super_admin(auth.uid())
   );
 
 -- Allow admins to view all orders
-CREATE POLICY IF NOT EXISTS "Admins can manage all orders"
+CREATE POLICY "Admins can manage all orders"
   ON public.orders FOR ALL
   USING (
-    EXISTS (
-      SELECT 1 FROM public.user_roles
-      WHERE id = auth.uid() AND role = 'admin'
-    )
+    public.is_admin(auth.uid())
   );
 
 -- Allow admins to view all order items
-CREATE POLICY IF NOT EXISTS "Admins can view all order items"
+CREATE POLICY "Admins can view all order items"
   ON public.order_items FOR SELECT
   USING (
-    EXISTS (
-      SELECT 1 FROM public.user_roles
-      WHERE id = auth.uid() AND role = 'admin'
-    )
+    public.is_admin(auth.uid())
   );
 
 -- Allow admins to view all notifications
-CREATE POLICY IF NOT EXISTS "Admins can manage all notifications"
+CREATE POLICY "Admins can manage all notifications"
   ON public.notifications FOR ALL
   USING (
-    EXISTS (
-      SELECT 1 FROM public.user_roles
-      WHERE id = auth.uid() AND role = 'admin'
-    )
+    public.is_admin(auth.uid())
   );
 
 -- ============================================================================
